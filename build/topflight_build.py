@@ -196,7 +196,7 @@ def page(n):
 <a class="btn btn-line" style="{quote_btn_style}" href="#quote">REQUEST A QUOTE</a></div>
 <nav><div class="wrap"><a href="#">Janitorial Supplies</a><a href="#">Skin &amp; Personal Care</a><a href="#">Food Service</a><a href="#">PPE</a><a href="#">Packaging</a><a class="svc" href="#services">Janitorial Services</a><a href="#">About</a><a href="#">Contact</a></div></nav></header>
 {hero(t)}
-<div class="trust"><div class="wrap"><div><i></i>Locally owned in Long Beach</div><div><i></i>Quote on any item</div><div><i></i>Account pricing for regular customers</div><div><i></i>Supplies and service, one call</div></div></div>
+<div class="trust"><div class="wrap"><div><i></i>Locally owned in Long Beach</div><div><i></i>Quote on any item</div><div><i></i>Account pricing available</div><div><i></i>Supplies and service, one call</div></div></div>
 <section class="pad" id="shop"><div class="wrap"><div class="sec-head"><h2>Shop by category</h2><p>Everything a building needs, from the restroom to the loading dock.</p></div><div class="cats">{cats}</div></div></section>
 <section class="pad grey"><div class="wrap"><div class="row-head"><h2>Customer favorites</h2><a href="#">View all products</a></div><div class="prods">{prods}</div></div></section>
 <section class="pad" id="services"><div class="wrap svc-row"><div class="ph-box ph-light" style="height:340px">[PHOTO: TopFlight crew on a job site]</div>
