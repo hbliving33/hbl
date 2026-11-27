@@ -189,7 +189,7 @@ def page(n):
 <link href="https://fonts.googleapis.com/css2?family={t['font_link']}&family=Oswald:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>{css(t)}</style></head>
 <body>
-<div class="mock">Redesign mockup for TopFlight Services.  Compare: {others}</div>
+<div class="mock">Redesign mockup for TopFlight Services.  Compare: {others} <a href="../topflight4/">4. With sample photos</a></div>
 <div class="util"><div class="wrap"><span class="g"><a class="ph" href="tel:5626090525">562-609-0525</a><a href="mailto:info@topflight-services.com">info@topflight-services.com</a><span class="hide-sm">Long Beach, CA</span></span>
 <span class="g"><a href="#">Log in</a><a href="#">Open an account</a><a href="#">Quote cart (0)</a><a href="#">Cart (0)</a></span></div></div>
 <header><div class="wrap hdr"><a class="brand" href="#"><img src="{LOGO}" alt="TopFlight Services" width="183" height="84"></a>
@@ -218,8 +218,53 @@ def page(n):
 """
 
 
+# ---------- topflight4: Direction 1 with sample photos showing where Vinny's pictures go ----------
+def with_photos():
+    h = page(1)
+    tag = '<span class="tag">Sample image</span>'
+    def ph(src, extra=""):
+        return f'<div class="pic" style="{extra}"><img src="img/{src}" alt="">{tag}</div>'
+    slides = ["van.svg", "shelves.svg", "crew.svg", "office.svg"]
+    caps = ["Local delivery", "Stocked and ready", "Our crew", "Buildings we service"]
+    show = ('<div class="slides" id="slides">' + "".join(
+        f'<figure class="slide{" on" if i == 0 else ""}"><img src="img/{f}" alt=""><figcaption>{c}</figcaption>{tag}</figure>'
+        for i, (f, c) in enumerate(zip(slides, caps)))
+        + '<div class="dots">' + "".join(f'<button aria-label="Show photo {i+1}" class="{"on" if i == 0 else ""}"></button>' for i in range(len(slides))) + '</div></div>')
+    h = h.replace('<div class="ph-box" style="height:380px">[PHOTO: TopFlight\'s own team, van or stocked shelves.  Not a vendor banner.]</div>', show)
+    h = h.replace('<div class="im ph-light">[PHOTO: Packaging]</div>', '<div class="im full">' + ph("packaging.svg") + '</div>')
+    h = h.replace('<div class="im ph-light">[PHOTO: Janitorial Services]</div>', '<div class="im full">' + ph("restroom.svg") + '</div>')
+    h = h.replace('<div class="ph-box ph-light" style="height:340px">[PHOTO: TopFlight crew on a job site]</div>', ph("crew.svg", "height:360px"))
+    gallery = ('<section class="pad" style="padding-top:0"><div class="wrap"><div class="row-head"><h2>On the job</h2><span style="color:#4A5568">Real photos from Vinny go here.</span></div><div class="gal">'
+               + "".join(ph(f) for f in ["van.svg", "crew.svg", "shelves.svg", "office.svg", "restroom.svg", "packaging.svg"]) + '</div></div></section>')
+    h = h.replace('<div class="brands">', gallery + '<div class="brands">', 1)
+    css_add = """
+.pic{position:relative;overflow:hidden;width:100%;height:100%;background:#DCE6F2}.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.tag{position:absolute;top:10px;left:10px;background:rgba(8,20,42,.8);color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;padding:4px 8px;text-transform:uppercase}
+.cat .im.full{padding:0;height:160px}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.gal .pic{aspect-ratio:3/2;height:auto}
+.slides{position:relative;height:400px;overflow:hidden;background:#1B2E52}
+.slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .8s}.slide.on{opacity:1}.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.slide figcaption{position:absolute;left:0;bottom:0;background:#C9A227;color:#0E1F3A;font-weight:700;font-size:14px;letter-spacing:.06em;padding:10px 16px;text-transform:uppercase}
+.dots{position:absolute;right:14px;bottom:14px;display:flex;gap:8px}.dots button{width:14px;height:14px;border:2px solid #fff;background:transparent;padding:0;cursor:pointer;border-radius:0}.dots button.on{background:#fff}
+@media (max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.slides{height:300px}}
+"""
+    js = """<script>
+(function(){var s=document.querySelectorAll('.slide'),d=document.querySelectorAll('.dots button'),i=0,t;
+function go(n){s[i].classList.remove('on');d[i].classList.remove('on');i=(n+s.length)%s.length;s[i].classList.add('on');d[i].classList.add('on');}
+function auto(){clearInterval(t);t=setInterval(function(){go(i+1)},5000);}
+d.forEach(function(b,n){b.addEventListener('click',function(){go(n);auto();});});auto();})();
+</script>"""
+    h = h.replace('</style></head>', css_add + '</style></head>', 1).replace('</body>', js + '</body>', 1)
+    h = h.replace('Mockup 1: Navy and Gold', 'Mockup 4: Navy and Gold with sample photos')
+    h = h.replace('<b style="margin:0 6px">1. Navy and Gold</b>', '<a href="../topflight1/">1. Navy and Gold</a>')
+    h = h.replace('<a href="../topflight4/">4. With sample photos</a>', '<b style="margin:0 6px">4. With sample photos</b>', 1)
+    return h
+
+
 if __name__ == "__main__":
     for i in THEMES:
         d = ROOT / f"topflight{i}"; d.mkdir(exist_ok=True)
         (d / "index.html").write_text(page(i), encoding="utf-8")
-    print("built topflight1-3")
+    (ROOT / "topflight4").mkdir(exist_ok=True)
+    (ROOT / "topflight4" / "index.html").write_text(with_photos(), encoding="utf-8")
+    print("built topflight1-4")
