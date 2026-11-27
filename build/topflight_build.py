@@ -149,7 +149,6 @@ def hero(t):
         chips = "".join(f'<a href="#shop" style="border:1px solid #3A3D44;color:#E6E8EC;padding:10px 16px;text-decoration:none;font-size:14px;font-weight:600;border-radius:2px">{c}</a>'
                         for c in ["Toilet tissue", "Roll towels", "Can liners", "Nitrile gloves", "Hand soap", "Disinfectants"])
         return f"""<section class="hero" style="background:#111214"><div class="wrap" style="padding-top:64px;padding-bottom:64px;text-align:center">
-<div style="display:flex;justify-content:center;margin-bottom:18px"><img src="{LOGO}" alt="TopFlight Services" width="300" height="138"></div>
 <div class="eyebrow">JANITORIAL SUPPLIES AND SERVICES  ·  LONG BEACH, CA</div>
 <h1 style="max-width:900px;margin-left:auto;margin-right:auto">What does your facility need today?</h1>
 <form class="search" role="search" style="max-width:760px;margin:0 auto 22px" onsubmit="return false"><label for="hs" style="position:absolute;left:-9999px">Search products</label>
