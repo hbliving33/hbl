@@ -132,13 +132,17 @@ footer{{background:{t['deep']};color:#C9CFDB;font-size:14px}}
 @media (max-width:1100px){{.prods{{grid-template-columns:repeat(3,minmax(0,1fr))}}}}
 @media (max-width:900px){{.cats,.svc-row{{grid-template-columns:repeat(2,minmax(0,1fr))}}.fcols{{grid-template-columns:repeat(2,minmax(0,1fr))}}.svc-row{{grid-template-columns:1fr}}}}
 @media (max-width:640px){{.cats,.prods{{grid-template-columns:repeat(2,minmax(0,1fr))}}.cats{{grid-template-columns:1fr}}.fcols{{grid-template-columns:1fr}}
-  nav .wrap{{overflow-x:auto;flex-wrap:nowrap;white-space:nowrap}}.acct{{padding:30px 24px}}.hide-sm{{display:none}}}}
+  nav .wrap{{overflow-x:auto;flex-wrap:nowrap;white-space:nowrap}}.acct{{padding:30px 24px}}.hide-sm{{display:none}}
+  .util .wrap>span.g:last-child{{display:none}}.util .wrap{{justify-content:center}}
+  .hdr{{gap:12px;padding-top:12px;padding-bottom:12px}}.brand img{{width:130px;height:auto}}
+  .hdr>.btn{{height:42px;padding:0 14px;font-size:13px}}.search{{order:3;flex:1 1 100%;max-width:none}}
+  .mock{{font-size:11px;padding:6px 8px}}}}
 """
 
 
 def hero(t):
     if t["hero"] == "split":
-        return f"""<section class="hero"><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:40px;align-items:center;padding-top:44px;padding-bottom:48px">
+        return f"""<section class="hero"><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:40px;align-items:center;padding-top:44px;padding-bottom:48px">
 <div><div class="eyebrow">LONG BEACH, CALIFORNIA</div>
 <h1>Supplies and service that keep your facility running.</h1>
 <p>Commercial janitorial supplies, paper, PPE, food service and packaging, plus janitorial services, from one local team.  Request a quote on any item.</p>

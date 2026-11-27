@@ -89,7 +89,11 @@ footer{background:#000000;color:#C9CFDB;font-size:14px}
 @media (max-width:1100px){.prods{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:900px){.cats,.svc-row{grid-template-columns:repeat(2,minmax(0,1fr))}.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}.svc-row{grid-template-columns:1fr}}
 @media (max-width:640px){.cats,.prods{grid-template-columns:repeat(2,minmax(0,1fr))}.cats{grid-template-columns:1fr}.fcols{grid-template-columns:1fr}
-  nav .wrap{overflow-x:auto;flex-wrap:nowrap;white-space:nowrap}.acct{padding:30px 24px}.hide-sm{display:none}}
+  nav .wrap{overflow-x:auto;flex-wrap:nowrap;white-space:nowrap}.acct{padding:30px 24px}.hide-sm{display:none}
+  .util .wrap>span.g:last-child{display:none}.util .wrap{justify-content:center}
+  .hdr{gap:12px;padding-top:12px;padding-bottom:12px}.brand img{width:130px;height:auto}
+  .hdr>.btn{height:42px;padding:0 14px;font-size:13px}.search{order:3;flex:1 1 100%;max-width:none}
+  .mock{font-size:11px;padding:6px 8px}}
 
 .pic{position:relative;overflow:hidden;width:100%;height:100%;background:#DCE6F2}.pic img{width:100%;height:100%;object-fit:cover;display:block}
 .tag{position:absolute;top:10px;left:10px;background:rgba(8,20,42,.8);color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;padding:4px 8px;text-transform:uppercase}
@@ -109,7 +113,7 @@ footer{background:#000000;color:#C9CFDB;font-size:14px}
 <form class="search" role="search" onsubmit="return false"><label for="q" style="position:absolute;left:-9999px">Search products</label><input id="q" placeholder="Search products or SKU"><button>SEARCH</button></form>
 <a class="btn btn-line" style="color:#8DBDF7;border-color:#1F6FD1" href="#quote">REQUEST A QUOTE</a></div>
 <nav><div class="wrap"><a href="#">Janitorial Supplies</a><a href="#">Skin &amp; Personal Care</a><a href="#">Food Service</a><a href="#">PPE</a><a href="#">Packaging</a><a class="svc" href="#services">Janitorial Services</a><a href="#">About</a><a href="#">Contact</a></div></nav></header>
-<section class="hero"><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:40px;align-items:center;padding-top:44px;padding-bottom:48px">
+<section class="hero"><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:40px;align-items:center;padding-top:44px;padding-bottom:48px">
 <div><div class="eyebrow">LONG BEACH, CALIFORNIA</div>
 <h1>Supplies and service that keep your facility running.</h1>
 <p>Commercial janitorial supplies, paper, PPE, food service and packaging, plus janitorial services, from one local team.  Request a quote on any item.</p>
