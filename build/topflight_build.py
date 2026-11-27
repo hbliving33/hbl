@@ -34,7 +34,7 @@ THEMES = {
             acc="#C9A227", acc_text="#0E1F3A", acc_light="#F2D36B", band="#F4F1E6", band_line="#E5DFC8",
             eyebrow="#8A6D12", mark_wing="#C9A227", mark_tf="#FFFFFF", head_bg="#0E1F3A", head_fg="#FFFFFF",
             font_h="Oswald", font_link="Oswald:wght@500;600;700"),
-    2: dict(name="Black and Flight Blue", hero="search", dark="#111214", deep="#000000", line="#2A2C31",
+    2: dict(name="Black and Flight Blue", hero="split", dark="#111214", deep="#000000", line="#2A2C31",
             acc="#1F6FD1", acc_text="#FFFFFF", acc_light="#8DBDF7", band="#EEF4FD", band_line="#D6E5FA",
             eyebrow="#1A5DB0", mark_wing="#FFFFFF", mark_tf="#8DBDF7", head_bg="#000000", head_fg="#FFFFFF",
             font_h="Barlow Condensed", font_link="Barlow+Condensed:wght@500;600;700"),
@@ -138,7 +138,7 @@ footer{{background:{t['deep']};color:#C9CFDB;font-size:14px}}
 
 def hero(t):
     if t["hero"] == "split":
-        return f"""<section class="hero"><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:48px;align-items:center;padding-top:60px;padding-bottom:68px">
+        return f"""<section class="hero"><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:40px;align-items:center;padding-top:44px;padding-bottom:48px">
 <div><div class="eyebrow">LONG BEACH, CALIFORNIA</div>
 <h1>Supplies and service that keep your facility running.</h1>
 <p>Commercial janitorial supplies, paper, PPE, food service and packaging, plus janitorial services, from one local team.  Request a quote on any item.</p>
@@ -218,8 +218,9 @@ def page(n):
 
 
 # ---------- topflight4: Direction 1 with sample photos showing where Vinny's pictures go ----------
-def with_photos():
-    h = page(1)
+def with_photos(n=1):
+    t = THEMES[n]
+    h = page(n)
     tag = '<span class="tag">Sample image</span>'
     def ph(src, extra=""):
         return f'<div class="pic" style="{extra}"><img src="img/{src}" alt="">{tag}</div>'
@@ -243,7 +244,7 @@ def with_photos():
 .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.gal .pic{aspect-ratio:3/2;height:auto}
 .slides{position:relative;height:400px;overflow:hidden;background:#1B2E52}
 .slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .8s}.slide.on{opacity:1}.slide img{width:100%;height:100%;object-fit:cover;display:block}
-.slide figcaption{position:absolute;left:0;bottom:0;background:#C9A227;color:#0E1F3A;font-weight:700;font-size:14px;letter-spacing:.06em;padding:10px 16px;text-transform:uppercase}
+.slide figcaption{position:absolute;left:0;bottom:0;background:ACCBG;color:ACCTX;font-weight:700;font-size:14px;letter-spacing:.06em;padding:10px 16px;text-transform:uppercase}
 .dots{position:absolute;right:14px;bottom:14px;display:flex;gap:8px}.dots button{width:14px;height:14px;border:2px solid #fff;background:transparent;padding:0;cursor:pointer;border-radius:0}.dots button.on{background:#fff}
 @media (max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.slides{height:300px}}
 """
@@ -253,7 +254,10 @@ function go(n){s[i].classList.remove('on');d[i].classList.remove('on');i=(n+s.le
 function auto(){clearInterval(t);t=setInterval(function(){go(i+1)},5000);}
 d.forEach(function(b,n){b.addEventListener('click',function(){go(n);auto();});});auto();})();
 </script>"""
+    css_add = css_add.replace('ACCBG', t['acc']).replace('ACCTX', t['acc_text'])
     h = h.replace('</style></head>', css_add + '</style></head>', 1).replace('</body>', js + '</body>', 1)
+    if n != 1:
+        return h.replace('Real photos from Vinny go here.', 'Real photos from Vinny go here.')
     h = h.replace('Mockup 1: Navy and Gold', 'Mockup 4: Navy and Gold with sample photos')
     h = h.replace('<b style="margin:0 6px">1. Navy and Gold</b>', '<a href="../topflight1/">1. Navy and Gold</a>')
     h = h.replace('<a href="../topflight4/">4. With sample photos</a>', '<b style="margin:0 6px">4. With sample photos</b>', 1)
@@ -264,6 +268,7 @@ if __name__ == "__main__":
     for i in THEMES:
         d = ROOT / f"topflight{i}"; d.mkdir(exist_ok=True)
         (d / "index.html").write_text(page(i), encoding="utf-8")
+    (ROOT / "topflight2" / "index.html").write_text(with_photos(2), encoding="utf-8")
     (ROOT / "topflight4").mkdir(exist_ok=True)
     (ROOT / "topflight4" / "index.html").write_text(with_photos(), encoding="utf-8")
     print("built topflight1-4")
