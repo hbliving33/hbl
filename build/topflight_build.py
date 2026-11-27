@@ -143,7 +143,7 @@ def hero(t):
 <h1>Supplies and service that keep your facility running.</h1>
 <p>Commercial janitorial supplies, paper, PPE, food service and packaging, plus janitorial services, from one local team.  Request a quote on any item.</p>
 <div class="ctas"><a class="btn btn-acc" href="#shop">SHOP SUPPLIES</a><a class="btn btn-line" style="color:#fff" href="#services">JANITORIAL SERVICES</a></div></div>
-<div class="ph-box" style="height:380px">[PHOTO: TopFlight's own team, van or stocked shelves.  Not a vendor banner.]</div>
+<div class="ph-box" style="height:380px">[PHOTO: TopFlight's own team, van or stocked shelves]</div>
 </div></section>"""
     if t["hero"] == "search":
         chips = "".join(f'<a href="#shop" style="border:1px solid #3A3D44;color:#E6E8EC;padding:10px 16px;text-decoration:none;font-size:14px;font-weight:600;border-radius:2px">{c}</a>'
@@ -230,7 +230,7 @@ def with_photos():
         f'<figure class="slide{" on" if i == 0 else ""}"><img src="img/{f}" alt=""><figcaption>{c}</figcaption>{tag}</figure>'
         for i, (f, c) in enumerate(zip(slides, caps)))
         + '<div class="dots">' + "".join(f'<button aria-label="Show photo {i+1}" class="{"on" if i == 0 else ""}"></button>' for i in range(len(slides))) + '</div></div>')
-    h = h.replace('<div class="ph-box" style="height:380px">[PHOTO: TopFlight\'s own team, van or stocked shelves.  Not a vendor banner.]</div>', show)
+    h = h.replace('<div class="ph-box" style="height:380px">[PHOTO: TopFlight\'s own team, van or stocked shelves]</div>', show)
     h = h.replace('<div class="im ph-light">[PHOTO: Packaging]</div>', '<div class="im full">' + ph("packaging.svg") + '</div>')
     h = h.replace('<div class="im ph-light">[PHOTO: Janitorial Services]</div>', '<div class="im full">' + ph("restroom.svg") + '</div>')
     h = h.replace('<div class="ph-box ph-light" style="height:340px">[PHOTO: TopFlight crew on a job site]</div>', ph("crew.svg", "height:360px"))
