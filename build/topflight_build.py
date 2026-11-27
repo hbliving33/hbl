@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Builds the TopFlight Services redesign mockups for Vinny:
-topflight1/, topflight2/, topflight3/ (homepage directions).  Vinny's own logo is used as-is; topflight-logos/ holds 25 logo ideas for him to look at.
+topflight1/, topflight2/, topflight3/ (homepage directions).  Vinny's own logo is used as-is.
 Mockups only: hidden from search engines, not linked from the HBLiving menu.
 Product names, SKUs and images come from the live catalog at topflight-services.com (J&M Technologies)."""
 from pathlib import Path
@@ -43,15 +43,6 @@ THEMES = {
             eyebrow="#B4520A", mark_wing="#E8731A", mark_tf="#13233F", head_bg="#13233F", head_fg="#FFFFFF",
             font_h="Archivo", font_link="Archivo:wght@500;600;700;800"),
 }
-
-
-def mark(wing, tf, w=132, h=40, label="TopFlight Services wings logo"):
-    feathers = ('<path d="M122 30 L8 10 L30 26 L114 40Z"/><path d="M120 46 L24 36 L44 50 L114 56Z"/>'
-                '<path d="M118 62 L42 62 L60 74 L114 72Z"/>')
-    return (f'<svg width="{w}" height="{h}" viewBox="0 0 320 96" role="img" aria-label="{label}">'
-            f'<g fill="{wing}">{feathers}<g transform="translate(320,0) scale(-1,1)">{feathers}</g></g>'
-            f'<text x="160" y="74" text-anchor="middle" font-family="Oswald, Impact, sans-serif" font-weight="700" '
-            f'font-size="64" fill="{tf}">TF</text></svg>')
 
 
 def css(t):
@@ -198,7 +189,7 @@ def page(n):
 <link href="https://fonts.googleapis.com/css2?family={t['font_link']}&family=Oswald:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>{css(t)}</style></head>
 <body>
-<div class="mock">Redesign mockup for TopFlight Services.  Compare: {others} <a href="../topflight-logos/">Logo ideas</a></div>
+<div class="mock">Redesign mockup for TopFlight Services.  Compare: {others}</div>
 <div class="util"><div class="wrap"><span class="g"><a class="ph" href="tel:5626090525">562-609-0525</a><a href="mailto:info@topflight-services.com">info@topflight-services.com</a><span class="hide-sm">Long Beach, CA</span></span>
 <span class="g"><a href="#">Log in</a><a href="#">Open an account</a><a href="#">Quote cart (0)</a><a href="#">Cart (0)</a></span></div></div>
 <header><div class="wrap hdr"><a class="brand" href="#"><img src="{LOGO}" alt="TopFlight Services" width="183" height="84"></a>
@@ -227,78 +218,8 @@ def page(n):
 """
 
 
-# ---------- Logos page: 25 numbered TF wings options (5 styles x 5 color schemes) ----------
-PALETTES = [
-    ("Navy and gold", "#0E1F3A", "#C9A227", "#FFFFFF"),
-    ("Black and white", "#000000", "#FFFFFF", "#FFFFFF"),
-    ("White and navy", "#FFFFFF", "#0E1F3A", "#0E1F3A"),
-    ("Black and flight blue", "#0B0B0C", "#3B8BEB", "#FFFFFF"),
-    ("White and safety orange", "#FFFFFF", "#E8731A", "#13233F"),
-]
-
-
-def logo(style, wing, tf):
-    f3 = ('<path d="M122 30 L8 10 L30 26 L114 40Z"/><path d="M120 46 L24 36 L44 50 L114 56Z"/>'
-          '<path d="M118 62 L42 62 L60 74 L114 72Z"/>')
-    def mirror(p): return f'<g fill="{wing}">{p}<g transform="translate(320,0) scale(-1,1)">{p}</g></g>'
-    TF = lambda y=74, s=64, fam="Oswald, Impact, sans-serif", w=700: f'<text x="160" y="{y}" text-anchor="middle" font-family="{fam}" font-weight="{w}" font-size="{s}" fill="{tf}">TF</text>'
-    word = lambda y: f'<text x="160" y="{y}" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="600" font-size="17" letter-spacing="6" fill="{tf}">TOPFLIGHT SERVICES</text>'
-    if style == 0:   # classic three-feather, redrawn clean
-        body = mirror(f3) + TF() + word(112)
-    elif style == 1:  # swept line wings
-        lines = ('<path d="M118 38 C80 20 40 14 6 16" /><path d="M118 50 C84 38 50 34 22 36"/>'
-                 '<path d="M118 62 C90 56 62 54 40 56"/>')
-        body = (f'<g fill="none" stroke="{wing}" stroke-width="7" stroke-linecap="square">{lines}'
-                f'<g transform="translate(320,0) scale(-1,1)">{lines}</g></g>') + TF() + word(112)
-    elif style == 2:  # wings beneath the monogram
-        wl = '<path d="M156 80 L40 64 L62 76 L150 88Z"/><path d="M152 92 L70 86 L88 96 L148 98Z"/>'
-        body = mirror(wl) + TF(66, 70) + word(122)
-    elif style == 3:  # geometric chevron wings
-        ch = '<path d="M120 26 L20 26 L44 42 L120 42Z"/><path d="M120 48 L44 48 L64 62 L120 62Z"/><path d="M120 68 L66 68 L80 78 L120 78Z"/>'
-        body = mirror(ch) + TF(76, 62, "Archivo, Arial Black, sans-serif", 800) + word(112)
-    else:             # wings with horizon line and wordmark
-        body = (mirror(f3) + TF() + f'<rect x="40" y="88" width="240" height="3" fill="{wing}"/>'
-                + f'<text x="160" y="116" text-anchor="middle" font-family="Oswald, sans-serif" font-weight="700" font-size="20" letter-spacing="8" fill="{tf}">TOPFLIGHT</text>')
-    return f'<svg viewBox="0 0 320 128" width="100%" height="128" role="img" aria-label="TF wings logo option">{body}</svg>'
-
-
-STYLES = ["Classic feathers, redrawn", "Swept line wings", "Wings under the monogram", "Geometric chevron wings", "Horizon line wordmark"]
-
-
-def logos_page():
-    cards, n = [], 0
-    for s, sname in enumerate(STYLES):
-        for pname, bg, wing, tf in PALETTES:
-            n += 1
-            border = "border:1px solid #DCE1EA;" if bg == "#FFFFFF" else ""
-            cards.append(f'<figure><div class="tile" style="background:{bg};{border}">{logo(s, wing, tf)}</div>'
-                         f'<figcaption><b>{n}</b><span>{sname}<br><em>{pname}</em></span></figcaption></figure>')
-    return f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex, nofollow"><title>TopFlight Services | Logo options</title>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Archivo:wght@800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-*{{box-sizing:border-box}} body{{margin:0;font-family:Inter,system-ui,sans-serif;color:#14213A;background:#F7F8FA}}
-.mock{{background:#FFF8D6;color:#5A4A00;font-size:13px;text-align:center;padding:8px 12px;border-bottom:1px solid #EADB8F}} .mock a{{font-weight:700;margin:0 6px;color:inherit}}
-.wrap{{max-width:1320px;margin:0 auto;padding:40px 24px 64px}}
-h1{{font-family:Oswald,sans-serif;font-size:40px;margin:0 0 6px}} .sub{{color:#4A5568;margin:0 0 30px;font-size:16px}}
-.grid{{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}}
-figure{{margin:0;background:#fff;border:1px solid #DCE1EA;border-radius:2px;display:flex;flex-direction:column}}
-.tile{{height:190px;display:flex;align-items:center;justify-content:center;padding:18px;margin:12px 12px 0}}
-figcaption{{display:flex;gap:12px;align-items:center;padding:14px 16px;font-size:14px;line-height:1.35}}
-figcaption b{{font-family:Oswald,sans-serif;font-size:26px;min-width:34px}} figcaption em{{font-style:normal;color:#6B7A93}}
-@media (max-width:1100px){{.grid{{grid-template-columns:repeat(3,minmax(0,1fr))}}}} @media (max-width:640px){{.grid{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}
-</style></head><body>
-<div class="mock">Redesign mockup for TopFlight Services.  Compare: <a href="../topflight1/">1. Navy and Gold</a><a href="../topflight2/">2. Black and Flight Blue</a><a href="../topflight3/">3. Light and Safety Orange</a><b style="margin:0 6px">Logo ideas</b></div>
-<div class="wrap"><h1>TF wings logo options</h1><p class="sub">Ideas only: the mockup pages use Vinny's real logo, unchanged.  Five takes on the wings mark, each in five color schemes.</p>
-<div class="grid">{''.join(cards)}</div></div></body></html>
-"""
-
-
 if __name__ == "__main__":
     for i in THEMES:
         d = ROOT / f"topflight{i}"; d.mkdir(exist_ok=True)
         (d / "index.html").write_text(page(i), encoding="utf-8")
-    d = ROOT / "topflight-logos"; d.mkdir(exist_ok=True)
-    (d / "index.html").write_text(logos_page(), encoding="utf-8")
-    print("built topflight1-3 and topflight-logos")
+    print("built topflight1-3")
